@@ -1,0 +1,569 @@
+<html lang="en">
+  <head>
+    <title>Project Monitoring | Aizawl Division</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://mzwris.mizoram.gov.in/mzwris/images/logo.png"
+      rel="icon"
+    />
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar navbar-expand-sm navbar-dark bg-success text-white">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="javascript:void(0)"
+            >Aizawl Division | SASCI</a
+          >
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mynavbar"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mynavbar">
+            <ul class="navbar-nav ms-auto" style="margin-right: 100px">
+              <li class="nav-item active">
+                <a
+                  class="nav-link"
+                  href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl.html"
+                  >DASHBOARD</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl_pmksy.html"
+                  >PMKSY</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl_sasci.html"
+                  >SASCI</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl_pmkusum.html"
+                  >PM-KUSUM</a
+                >
+              </li>
+            </ul>
+            <button class="btn btn-primary btn-sm" type="button">Logout</button>
+          </div>
+        </div>
+      </nav>
+
+      <div id="tabs" class="mt-2">
+        <ul>
+          <li><a href="#tabs-1" id="pd">PROJECT DETAILS</a></li>
+          <li><a href="#tabs-2"id="uwp">UPDATE WORK PROGRESS</a></li>
+          <li><a href="#tabs-3" id="upd">UPDATE PROJECT DETAILS</a></li>
+          <li><a href="#tabs-4" id="epd">ENTER PROJECT DETAILS</a></li>
+        </ul>
+
+        <div id="tabs-1">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Division</th>
+                <th>Sub Division</th>
+                <th>Project Name</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Site Engineer</th>
+                <th>Potential Area</th>
+                <th>Beneficiaries Count</th>
+                <th>Beneficiaries Repre</th>
+                <th>Ben_Rep_Phone</th>
+                <th>Crop Type</th>
+              </tr>
+            </thead>
+            <tbody id="sasci_details_table"></tbody>
+          </table>
+        </div>
+
+        <div id="tabs-2">
+          <form id="sasci_workProgressForm">
+            <div class="form-group row mb-3">
+              <div class="col-sm-4 d-none">
+                <label for="sasci_wp_division"><b>Division</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  value="1"
+                  disabled
+                  id="sasci_wp_division"
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="wp_date"><b>Date</b></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="sasci_wp_date"
+                  disabled
+                />
+              </div>
+              <div class="col-sm-3">
+                  <label for="progress_id"><b>Progress ID</b></label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sasci_progress_id"
+                    disabled
+                  />
+                </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              <div class="col-md-4">
+                <label for="sasci_wp_project_select"><b>Project Name</b></label>
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  id="sasci_wp_project_select"
+                >
+                  <span id="sasci_wp_project_name"></span>
+                </select>
+              </div>
+
+              <div class="col-sm-4">
+                <label for="sasci_wp_project_item"><b>Project Items</b></label>
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  id="sasci_wp_project_item"
+                >
+                  <span id="sasci_wp_project_item_selection"></span>
+                </select>
+              </div>
+            </div>
+            <div class="row d-none" id="sasci_show_on_item_selection">
+              <div class="form-group row mb-3">
+                <div class="col-sm-4">
+                  <label for="sasci_wp_work_category"
+                    ><b>Work Category </b></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sasci_wp_work_category"
+                    disabled
+                  />
+                </div>
+                <div class="col-sm-4">
+                  <label for="sasci_wp_work_amount"><b>Amount</b></label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sasci_wp_work_amount"
+                    disabled
+                  />
+                </div>
+              </div>
+              <div class="form-group row mb-3">
+                <div class="col-sm-4">
+                  <label for="sasci_wp_work_done"
+                    ><b>Work Done Percentage (%)</b></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sasci_wp_work_done"
+                    required
+                  />
+                </div>
+                <div class="col-sm-4">
+                  <label for="sasci_wp_work_done"
+                    ><b>Work Done Expenditure</b></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="sasci_wp_exp"
+                    required
+                  />
+                </div>
+                
+              </div>
+              <br />
+              <div class="form-group row mb-3">
+                <div class="col-sm-4">
+                  <label for="sasci_wp_work_progress"
+                    ><b>Work Progress Details</b></label
+                  >
+                  <textarea
+                    type="textbox"
+                    class="form-control"
+                    rows="3"
+                    id="sasci_wp_work_progress"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-sm-3">
+                  <label for="sasci_wp_thlalak"><b>Thlalak</b></label>
+                  <input
+                    type="file"
+                    name="images[]"
+                    multiple
+                    accept="image/*"
+                    class="form-control mb-1"
+                    id="sasci_wp_thlalak"
+                  />
+                  <p class="d-none text-danger" id="limit-3">
+                    Thlalak 3 Bak a dah luh theih loh
+                  </p>
+                </div>
+                
+              </div>
+              <div class="row mb-3">
+                <div class="col-sm-10">
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="sasci_wp_submit"
+                  >
+                    Update Work Progress
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="tabs-3">
+          <div class="form-group row mb-3">
+              <div class="col-sm-8">
+          <select
+            class="form-select"
+            aria-label="Default select example"
+            id="update_sasciproject"
+          >
+            <span id="fetch_p_name"></span>
+          </select>
+          </div>
+          </div>
+          <br />
+          <form id="projectUpdateForm" class="d-none">
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+                <label for="division"><b> * Division</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  id="division"
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="sub_division"><b> * Sub-Division</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  id="sub_division"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+                <label for="p_name"><b> * Project Name</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  id="p_name" 
+                  
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="p_name"><b> * Project ID</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  id="p_id"
+                />
+              </div>
+
+            </div>
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+                <label for="start_date"><b>* Start Date</b></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="start_date"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="e_date"><b>* End Date</b></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="e_date"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+              <label for="site_engineer"><b>* Site Engineer</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Site Engineer Name"
+                  id="site_engineer"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="irrigation_area"
+                ><b>* Irrigation Potential Area</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Area in Hectares(if any)"
+                  id="irrigation_area" required
+                />
+              </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              
+              <div class="col-sm-4">
+                <label for="crops_grown"><b>* Type of Crops Grown</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Pakhat ai tamah chuan comma i dah zel mai dawn nia"
+                  id="crops_grown"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="beneficiaries_count"
+                ><b>* No. of Beneficiaries</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Number of Beneficiaries"
+                  id="beneficiaries_zat"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              
+              <div class="col-sm-4">
+                <label for="beneficiaries_representative"
+                ><b>* Beneficiaries Representative</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Beneficiaries Representative Name"
+                  id="beneficiaries_representative"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="beneficiaries_phone"
+                ><b>* Beneficiaries Representative Phone</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Beneficiaries Representative Phone Number"
+                  id="beneficiaries_phone"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-sm-10">
+                <button type="submit" class="btn btn-primary" id="sasciUpdate">
+                  Update Details
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="tabs-4">
+          <form id="projectDetailsForm">
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+                <label for="division"><b> * Division</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  value="Aizawl"
+                  readonly
+                  id="b_division"
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="sub_division"><b> * Sub-Division</b></label>
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  id="b_sasci_sub_division_id"
+                  required
+                >
+                  <option selected disabled value="">Select District</option>
+                  <option value="A01">Aizawl District</option>
+                  <option value="A02">Mamit District</option>
+                  <option value="A03">Saitual District</option>
+                  <option value="A04">Serchhip</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+              <label for="sasci_project_name"><b>* Project Name</b></label>
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  id="b_sasci_project_name"
+                  required
+                >
+                  <span id="project_name_options"></span>
+                </select>
+              </div>
+              <div class="col-sm-4">
+                <label for="start_date"><b>* Start Date</b></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="b_start_date"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+              <label for="site_engineer"><b>* Site Engineer</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Site Engineer Name"
+                  id="b_site_engineer"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="irrigation_area"
+                ><b>Irrigation Potential Area</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Area in Hectares(if any)"
+                  id="b_irrigation_area"
+                />
+              </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              
+              <div class="col-sm-4">
+                <label for="crops_grown"><b>* Type of Crops Grown</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Pakhat ai tamah chuan comma i dah zel mai dawn nia"
+                  id="b_crops_grown"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="beneficiaries_count"
+                ><b>* No. of Beneficiaries</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Number of Beneficiaries"
+                  id="b_beneficiaries_zat"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              
+              <div class="col-sm-4">
+                <label for="beneficiaries_representative"
+                ><b>* Beneficiaries Representative</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Beneficiaries Representative Name"
+                  id="b_beneficiaries_representative"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+                <label for="beneficiaries_phone"
+                ><b>* Beneficiaries Representative Phone</b></label
+              >
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Beneficiaries Representative Phone Number"
+                  id="b_beneficiaries_phone"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-sm-10">
+                <button type="submit" class="btn btn-primary" id="sasciDetails">
+                  Submit Data
+                </button>
+              </div>
+            </div>
+          </form>
+          <!-- End General Form Elements -->
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
+  <script src="aizawl_sasci.js" type="module"></script>
+  <script>
+    $(function () {
+      $("#tabs").tabs();
+    });
+  </script>
+</html>

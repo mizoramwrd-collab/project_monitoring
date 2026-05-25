@@ -1,0 +1,5 @@
+.section {
+  opacity: 1;
+  /* Smooth transition for opacity changes over 0.5 seconds */
+  transition: opacity 0.5s ease-out;
+}

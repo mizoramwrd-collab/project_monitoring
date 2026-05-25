@@ -1,0 +1,484 @@
+<html lang="en">
+  <head>
+    <title>Project Monitoring | Aizawl Division</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link
+      href="https://mzwris.mizoram.gov.in/mzwris/images/logo.png"
+      rel="icon"
+    />
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/ui/1.14.2/themes/base/jquery-ui.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="javascript:void(0)">Aizawl Division | PMKSY</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mynavbar"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mynavbar">
+            <ul class="navbar-nav ms-auto" style="margin-right: 100px">
+              <li class="nav-item active">
+                <a
+                  class="nav-link"
+                  href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl.html"
+                  >DASHBOARD</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl_pmksy.html">PMKSY</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl_sasci.html">SASCI</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="https://mzwris.mizoram.gov.in/project-monitoring/aizawl/aizawl_pmkusum.html">PM-KUSUM</a>
+              </li>
+            </ul>
+            <button class="btn btn-primary btn-sm" type="button">Logout</button>
+          </div>
+        </div>
+      </nav>
+
+      <div id="tabs" class="mt-2">
+        <ul>
+          <li><a href="#tabs-1">PROJECT DETAILS</a></li>
+          <li><a href="#tabs-2">UPDATE WORK PROGRESS</a></li>
+          <li><a href="#tabs-3">UPDATE PROJECT DETAILS</a></li>
+          <li><a href="#tabs-4">ENTER PROJECT DETAILS</a></li>
+        </ul>
+
+        <div id="tabs-1">
+          <h5 class="mb-3 text-center"><strong>Aizawl Division - PMKSY Project Details</strong></h5>
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Project_Name</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Site Engineer</th>
+                <th>Irrigation Potential Area</th>
+                <th>Type of Crops Grown</th>
+                <th>No. of Beneficiaries</th>
+                <th>Beneficiaries Representative</th>
+                <th>Beneficiaries Representative Phone</th>
+              </tr>
+            </thead>
+            <tbody id="pmksy_details_table"></tbody>
+          </table>
+          <hr />
+          <h5 class="mb-3 text-center"><strong>Project Items Details</strong></h5>
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Project_Name</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+                <th>Work Category</th>
+                <th>Amount(Lakhs)</th>
+              </tr>
+            </thead>
+            <tbody id="project_items_table"></tbody>
+          </table>
+        </div>
+
+        <div id="tabs-2">
+          <form id="workProgressForm">
+            <div class="form-group row mb-3">
+              <div class="col-sm-4 d-none">
+                <label for="wp_division"><b>Division</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  value="1"
+                  disabled
+                  id="wp_division"
+                />
+              </div>
+              <div class="col-sm-4">
+              <label for="wp_date"><b>Date</b></label>
+                <input type="date" class="form-control" id="wp_date" disabled />
+              </div>
+              <div class="col-sm-3">
+              <label for="progress_id"><b>Progress ID</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="progress_id"
+                  disabled
+                  
+                />
+              </div>
+            </div>
+
+            <div class="form-group row mb-3">
+              <div class="col-md-4">
+              <label for="wp_project_select"><b>Project Name</b></label>
+              <select
+                class="form-select"
+                aria-label="Default select example"
+                id="wp_project_select"
+              >
+              <span id="wp_project_name"></span>
+              </select>
+        
+              </div>
+
+              <div class="col-sm-4">
+              <label for="wp_project_item"><b>Project Items</b></label>
+                <select
+                class="form-select"
+                aria-label="Default select example"
+                id="wp_project_item"
+                placeholder="Enter Project Items"
+              >
+                <span id="wp_project_item_name"></span>
+              </select>
+                </div>
+            </div>
+            <div class="row">
+              <div class="form-group row mb-3">
+              <div class="col-sm-4">
+              <label for="wp_work_category"><b>Work Category </b></label>
+                <input type="text" class="form-control" id="wp_work_category" disabled />
+              </div>
+              <div class="col-sm-4">
+              <label for="wp_work_amount"><b>Amount (Lakhs)</b></label>
+                <input type="text" class="form-control" id="wp_work_amount" disabled />
+              </div>
+            </div> 
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+              <label for="wp_work_done"><b>Work Done Percentage (%)</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="wp_work_done"
+                  required
+                />
+              </div>
+              <div class="col-sm-4">
+              <label for="wp_exp"><b>Expenditure (Lakhs)</b></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="wp_exp"
+                  required
+                />
+              </div>
+
+            </div>
+            <br>
+            <div class="form-group row mb-3">
+                            
+              <div class="col-sm-4">
+              <label for="wp_work_progress"><b>Work Progress Details</b></label>
+                <textarea type="textbox" class="form-control" rows="3" id="wp_work_progress" required></textarea>
+              </div>
+              <div class="col-sm-4">
+              <label for="wp_thlalak"><b>Thlalak</b></label>
+                <input
+                  type="file"
+                  name="images[]"
+                  multiple 
+                  accept="image/*"
+                  class="form-control mb-1"
+                  id="wp_thlalak"
+                  max="5"
+                />
+                <p class="d-none text-danger" id="limit-3">Thlalak 3 Bak a dah luh theih loh</p>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-sm-10">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  id="wp_submit"
+                >
+                  Update Work Progress
+                </button>
+              </div>
+            </div>
+
+            </div>
+            
+          </form>
+        </div>
+
+        <div id="tabs-3">
+          <select
+            class="form-select"
+            aria-label="Default select example"
+            id="update_project"
+          >
+            <option selected disabled>Select Project to Update</option>
+            <option value="101">Khawhnuai MIP, Sihphir</option>
+            <option value="102">Lahmun Zau MIP, Phaizau</option>
+            <option value="103">Tuivawl MIP, Sihfa</option>
+            <option value="104">Rawkai Ph-II MIP, Tlungvel</option>
+            <option value="105">Tuikual MIP, Lungchhuan</option>
+          </select>
+          <br />
+          <form class="d-none" id="updateForm">
+            <div class="form-group row mb-3">
+              <label for="u_division"><b>Division</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  value="Aizawl"
+                  disabled
+                  id="u_division"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputEmail"><b>Project ID</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  disabled
+                  id="u_project_id"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+                <label for="inputPassword"><b>Start Date</b></label>
+                <input type="date" class="form-control" id="u_start_date" />
+              </div>
+              <div class="col-sm-4">
+                <label for="inputNumber"><b>End Date (If Applicable)</b></label>
+                <input type="date" class="form-control" id="u_end_date" />
+              </div>
+            </div>
+            <div class="form-group row mb-3"></div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>Site Engineer</b></label>
+              <div class="col-sm-8">
+                <input type="text" class="form-control" id="u_site_engineer" />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>Irrigation Potential Area</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="u_irrigation_area"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>Type of Crops Grown</b></label>
+              <div class="col-sm-8">
+                <input type="text" class="form-control" id="u_crops_grown" />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="u_beneficiaries_count"><b>No. of Beneficiaries</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="u_beneficiaries_zat"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>Beneficiaries Representative</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="u_beneficiaries_representative"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"
+                ><b>Beneficiaries Representative Phone</b></label
+              >
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="u_beneficiaries_phone"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-sm-10">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  id="u_pmksyDetail"
+                >
+                  Update Project Details
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="tabs-4">
+          <form id="projectDetailsForm">
+            <div class="form-group row mb-3">
+              <label for="division"><b> * Division</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  value="Aizawl"
+                  disabled
+                  id="division"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputEmail"><b>* Project Name</b></label>
+              <div class="col-sm-8">
+                <select
+                  class="form-select"
+                  aria-label="Default select example"
+                  id="project_id"
+                >
+                  <option selected disabled>Select Project</option>
+                  <option value="101">Khawhnuai MIP, Sihphir</option>
+                  <option value="102">Lahmun Zau MIP, Phaizau</option>
+                  <option value="103">Tuivawl MIP, Sihfa</option>
+                  <option value="104">Rawkai Ph-II MIP, Tlungvel</option>
+                  <option value="105">Tuikual MIP, Lungchhuan</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <div class="col-sm-4">
+                <label for="inputPassword"><b>* Start Date</b></label>
+                <input type="date" class="form-control" id="start_date" />
+              </div>
+              <!-- <div class="col-sm-4">
+                <label for="inputNumber"><b>End Date (If Applicable)</b></label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="end_date"
+                />
+              </div> -->
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>*Site Engineer</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Site Engineer Name"
+                  id="site_engineer"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>Irrigation Potential Area</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Area in Hectares(if any)"
+                  id="irrigation_area"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>* Type of Crops Grown</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Pakhat ai tamah chuan comma i dah zel mai dawn nia"
+                  id="crops_grown"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"><b>* No. of Beneficiaries</b></label>
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Number of Beneficiaries"
+                  id="beneficiaries_count"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"
+                ><b>* Beneficiaries Representative</b></label
+              >
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Beneficiaries Representative Name"
+                  id="beneficiaries_representative"
+                />
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="inputText"
+                ><b>* Beneficiaries Representative Phone</b></label
+              >
+              <div class="col-sm-8">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter Beneficiaries Representative Phone Number"
+                  id="beneficiaries_phone"
+                />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-sm-10">
+                <button type="submit" class="btn btn-primary" id="pmksyDetails">
+                  Submit Data
+                </button>
+              </div>
+            </div>
+          </form>
+          <!-- End General Form Elements -->
+        </div> 
+      </div>
+    </div>
+  </body>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.2/jquery-ui.js"></script>
+  <script src="aizawl.js" type="module"></script>
+  <script>
+    $(function () {
+      $("#tabs").tabs();
+    });
+  </script>
+</html>

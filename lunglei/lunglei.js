@@ -1,0 +1,138 @@
+import {
+  Billing_Data,
+  //addBillDetailsField,
+  Todays_Date,
+  Update_Insert
+} from "./lunglei_function.js";
+
+$(window).on("load", function(){
+  let uname = sessionStorage.getItem("uname");
+  if (uname === null) {
+    window.location.href = "../index.html";
+  } else {
+  var name='Lunglei'
+  $.getJSON(
+    "https://mzwris.mizoram.gov.in/mzwris/pmksy/pmksy.php?action=pmksy_exp&&name="+name,
+    function (data) {
+      $("#tbody").DataTable({
+        data: data,
+        destroy: true,
+        searching: false,
+        paging: true,
+        info: false,
+        lengthChange: false,
+        pageLength: 10,
+        columns: [
+          { data: "scheme" },
+          { data: "p_name" },
+          { data: "LOC_Amt" },
+          { data: "expenditure_incurred" },
+        ],
+      });
+
+    }
+  )
+}
+});
+
+$("#scheme").on("change", function () {
+  var scheme = $(this).val();
+  $(".section").addClass("d-none");
+  if (scheme === "2") {
+    $("#project-2").removeClass("d-none");
+    $("#project-3").addClass("d-none");
+  } else if (scheme === "3") {
+    $("#project-3").removeClass("d-none");
+    $("#project-2").addClass("d-none");
+  }
+});
+
+$("#todays_bill1").on("keyup",function(){
+  const today_bill = $(this).val();
+  const total_exp = $('#bill_amount').val();
+  const total_amount = parseFloat(today_bill)+parseFloat(total_exp)
+  $("#total_amount").val(total_amount)
+})
+
+$("#pmksy-2").on("change", function () {
+  var project_name = $(this).val();
+  if (project_name === "Damdiai") {
+    var name = "Damdiai M.I P, Dengsur";
+    $.getJSON(
+      "https://mzwris.mizoram.gov.in/mzwris/pmksy/pmksy.php?action=pmksy_one&&name=" +
+        name,
+      function (data) {
+        Billing_Data(data);
+      },
+    );
+  }else if (project_name === "Siasizawl") {
+    var name = "Siasizawl MI Project, Siasi";
+    $.getJSON(
+      "https://mzwris.mizoram.gov.in/mzwris/pmksy/pmksy.php?action=pmksy_one&&name=" +
+        name,
+      function (data) {
+        Billing_Data(data);
+      },
+    );
+  }else if (project_name === "Dingkawr") {
+    var name = "Dingkawr Va M Project, Cheural";
+    $.getJSON(
+      "https://mzwris.mizoram.gov.in/mzwris/pmksy/pmksy.php?action=pmksy_one&&name=" +
+        name,
+      function (data) {
+        Billing_Data(data);
+      },
+    );
+  }
+});
+
+$("#pmksy-3").on("change", function () {
+  var project_name = $(this).val();
+  if (project_name === "Kawrawnglui") {
+    var name = "Kawrawnglui MI Project, Khawmawi";
+    $.getJSON(
+      "https://mzwris.mizoram.gov.in/mzwris/pmksy/pmksy.php?action=pmksy_one&&name=" +
+        name,
+      function (data) {
+        Billing_Data(data);
+      },
+    );
+  }
+});
+
+$("#data_submit").on("click", function (e) {
+  e.preventDefault();
+
+  //for retriving details
+  // var total_amt = 0;
+  // for (let i = 1; i < counter; i++) {
+  //   var amt = $("#amount_" + i).val();
+  //   total_amt += parseFloat(amt);
+  // }
+
+  var pid = $("#pid").val();
+  var total_exp = $("#bill_amount").val();
+  var loc_amt = $("#loc").val();
+  var balance = parseFloat(loc_amt) - parseFloat(total_exp);
+  var todays_bill1 = $("#todays_bill1").val();
+  var todays_bill2 = $("#todays_bill2").val();
+  const todays = Todays_Date();
+
+  if (todays_bill1 === "" || todays_bill2 === "") {
+    alert("Please enter today's bill amount.");
+  } else if (todays_bill1 !== todays_bill2) {
+    alert("Today's bill amount do not match.");
+  } else if (parseFloat(todays_bill1) > parseFloat(balance)) {
+    alert("Today's bill amount exceeds the available balance.");
+  }else {
+    var updated_bill = parseFloat(total_exp) + parseFloat(todays_bill1);
+      //Bill_Details(pid, todays, counter);
+    Update_Insert(todays, pid, todays_bill1, updated_bill);
+  }
+});
+
+
+$("#logout").on("click", function(){
+  window.location.href = "https://mzwris.mizoram.gov.in/mzwris/pmksy";
+  sessionStorage.clear();
+})
